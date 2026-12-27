@@ -1,0 +1,14 @@
+name: An idea
+description: Something Inkhorn could do, or do better.
+labels: [idea]
+body:
+  - type: textarea
+    id: want
+    attributes:
+      label: What are you trying to do?
+      description: What you are writing or making, and where Inkhorn gets in the way, is more use than a finished design.
+    validations: { required: true }
+  - type: textarea
+    id: how
+    attributes:
+      label: Is there a program that does it well?

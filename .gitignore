@@ -1,0 +1,15 @@
+# made by the build
+node_modules/
+dist/
+dist-electron/
+release/
+build/dictionaries/
+build/licences/
+
+*.log
+*.tsbuildinfo
+.env*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

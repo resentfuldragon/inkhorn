@@ -1,0 +1,31 @@
+name: Something went wrong
+description: Inkhorn did something it should not have, or did not do something it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to make it happen again
+      placeholder: |
+        1. Open a character
+        2. …
+  - type: dropdown
+    id: system
+    attributes:
+      label: Where are you running it?
+      options: [Windows, "Linux (.deb)", "Linux (.AppImage)", "Linux (.tar.gz)", Built it myself]
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Which version?
+      description: It is at the foot of Settings, under Storage and copies.
+    validations: { required: true }
+  - type: markdown
+    attributes:
+      value: Issues are public. Please don't attach a world you would not want others to read; the example world, or a new one with a line or two in it, is usually enough to show a fault.

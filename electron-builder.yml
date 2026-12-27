@@ -1,0 +1,29 @@
+appId: app.inkhorn.desktop
+productName: Inkhorn
+copyright: Copyright © 2026 Inkhorn contributors
+directories: { output: release, buildResources: build }
+# Everything the program needs is already bundled into dist and dist-electron.
+files: [dist/**, dist-electron/**, build/icon.png, package.json, "!node_modules/**"]
+extraResources:
+  - { from: build/dictionaries, to: dictionaries }
+  - { from: build/licences, to: licences }
+electronLanguages: [en-US, en-GB, de, es, fr, it, nl, pl, pt-BR, sv]
+artifactName: ${productName}-${version}-${os}-${arch}.${ext}
+npmRebuild: false
+publish: null
+linux:
+  target: [AppImage, deb, tar.gz]
+  category: Office
+  icon: build/icons
+  synopsis: A worldbuilding companion for writers
+  maintainer: Inkhorn <noreply@inkhorn.invalid>
+  syncDesktopName: true
+  desktop: { entry: { Keywords: "writing;novel;worldbuilding;maps;timeline;" } }
+win:
+  target: [nsis, zip]
+  icon: build/icon.ico
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  artifactName: ${productName}-${version}-win-${arch}-setup.${ext}
