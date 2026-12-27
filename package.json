@@ -16,8 +16,8 @@
     "build": "tsc --noEmit && vite build && node scripts/build-electron.mjs && node scripts/dictionaries.mjs && node scripts/notices.mjs",
     "start": "npm run build && electron .",
     "e2e": "node e2e/run.mjs",
-    "dist:linux": "npm run build && electron-builder --linux",
-    "dist:win": "npm run build && electron-builder --win"
+    "dist:linux": "npm run build && electron-builder --linux --publish never",
+    "dist:win": "npm run build && electron-builder --win --publish never"
   },
   "devDependencies": {
     "@electron/get": "^5.1.1",

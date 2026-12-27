@@ -27,8 +27,7 @@ jobs:
         with: { node-version: 24, cache: npm }
       - run: npm ci
       - run: npm test
-      # the .deb has to name a home page; here it is wherever this repository lives
-      - run: npm run dist:${{ matrix.target }} -- -c.extraMetadata.homepage=https://github.com/${{ github.repository }}
+      - run: npm run dist:${{ matrix.target }}
         env: { CSC_IDENTITY_AUTO_DISCOVERY: "false" }
       - name: Try the finished program
         shell: bash
