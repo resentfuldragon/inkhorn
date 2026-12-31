@@ -54,14 +54,30 @@ PDFs hold only where letters sit on a page, so bringing one in means working out
 
 ## Installing
 
-**Linux**
-- `.AppImage`: make it executable (`chmod +x Inkhorn-*.AppImage`) and run it. If it says FUSE is missing, install `libfuse2` (`libfuse2t64` on Ubuntu 24.04 and later).
-- `.deb` for Debian, Ubuntu and Mint: `sudo apt install ./Inkhorn-*.deb`
-- `.tar.gz` for anything else: unpack it and run `inkhorn`. Recent Ubuntu blocks the browser sandbox for programs that aren't installed, so use the `.deb` there.
+Download the installer for your computer. Nothing else is needed: everything Inkhorn uses comes inside it, and it never goes online.
+
+| Computer | Download |
+|---|---|
+| Windows 10 or 11, 64-bit | [Inkhorn-Setup-Windows-x64.exe](https://github.com/resentfuldragon/inkhorn/releases/latest/download/Inkhorn-Setup-Windows-x64.exe) |
+| Debian, Ubuntu, Linux Mint, 64-bit | [inkhorn-linux-amd64.deb](https://github.com/resentfuldragon/inkhorn/releases/latest/download/inkhorn-linux-amd64.deb) |
+| Any other Linux, 64-bit (no installing) | [Inkhorn-Linux-x86_64.AppImage](https://github.com/resentfuldragon/inkhorn/releases/latest/download/Inkhorn-Linux-x86_64.AppImage) |
+
+These links always give the newest version. The [releases page](https://github.com/resentfuldragon/inkhorn/releases/latest) also has a Windows `.zip` that runs without installing, a Linux `.tar.gz`, and `SHA256SUMS.txt` to check the downloads against.
 
 **Windows**
-- `…-setup.exe` installs it. The `.zip` runs without installing.
-- The program isn't signed, so Windows may show “Windows protected your PC”. Choose *More info*, then *Run anyway*.
+1. Open `Inkhorn-Setup-Windows-x64.exe`.
+2. The installer isn't signed yet, so Windows may show “Windows protected your PC”. Choose *More info*, then *Run anyway*.
+3. Choose whether to install for yourself or everyone, and where. On the last page you can put a shortcut on the desktop and start Inkhorn.
+4. Inkhorn is in the Start menu. To remove it, use *Settings → Apps → Installed apps → Inkhorn → Uninstall*. Your worlds are kept.
+
+**Debian, Ubuntu and Mint**
+1. Open `inkhorn-linux-amd64.deb` with the Software or Package installer, or in a terminal in the folder you downloaded it to run `sudo apt install ./inkhorn-linux-amd64.deb`.
+2. Inkhorn is in the application menu (under Office). To remove it: `sudo apt remove inkhorn`.
+
+**Other Linux, without installing**
+1. Make the AppImage runnable: right-click it, *Properties → Permissions → Allow executing*, or run `chmod +x Inkhorn-Linux-x86_64.AppImage`.
+2. Double-click it. If it says FUSE is missing, install `libfuse2` (`libfuse2t64` on Ubuntu 24.04 and later).
+3. An AppImage doesn't add itself to the menu. For that, use the `.tar.gz` instead: unpack it and run `./install.sh` in the folder. It puts Inkhorn in your application menu without sudo; `~/.local/share/inkhorn/app/install.sh --uninstall` removes it.
 
 ## Where your work is
 
@@ -92,7 +108,11 @@ npm run dist:linux    # installers, in release/
 npm run dist:win
 ```
 
-Build the Windows installer on Windows, or let GitHub do both: every push to `main` builds and tests them (see the *Actions* tab), and pushing a tag such as `v0.3.0` puts them on a draft release.
+The installers come out in `release/`. Build the Windows one on Windows, or let GitHub do both: every push and pull request builds the installers, installs them and tries them (see the *Actions* tab).
+
+To make a release, raise `version` in `package.json`, add it to `CHANGELOG.md`, and push a tag to match, such as `git tag v0.3.1 && git push origin v0.3.1`. GitHub then builds and tests the installers again and publishes them on that release, where the links above find them. *Actions → Build → Run workflow* with a tag does the same for a tag that already exists.
+
+To check what was published against `SHA256SUMS.txt`: `sha256sum -c SHA256SUMS.txt --ignore-missing` on Linux, or `Get-FileHash Inkhorn-Setup-Windows-x64.exe` in PowerShell.
 
 It is written in TypeScript with Electron, React and TipTap. [CONTRIBUTING.md](CONTRIBUTING.md) says where things are, and [CHANGELOG.md](CHANGELOG.md) what has changed.
 
@@ -109,6 +129,6 @@ Inkhorn is free to use, change and share under the [MIT licence](LICENSE). What 
 Some things it comes with have terms of their own:
 - The typefaces are under the [SIL Open Font License](src/assets/fonts/OFL.txt).
 - The woodcuts are out of copyright.
-- The spelling dictionaries are not in this repository. The build fetches them from Electron, and some of them are under the GPL.
+- The spelling dictionaries are not in this repository. The build fetches them from Electron's own releases (never at install time or while the program runs), and some of them are under the GPL.
 
-The licences of all of these, and of the libraries Inkhorn is built from, come with the installed program in its `licences` and `dictionaries` folders.
+[THIRD-PARTY-LICENSES.txt](THIRD-PARTY-LICENSES.txt) lists everything that comes in the installers, with its licence. The full texts come with the installed program in its `licences` and `dictionaries` folders.

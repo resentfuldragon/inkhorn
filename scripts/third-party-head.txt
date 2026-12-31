@@ -1,0 +1,76 @@
+THIRD-PARTY COMPONENTS IN INKHORN
+=================================
+
+Inkhorn itself is under the MIT licence (LICENSE). The installers (the Windows
+setup .exe and portable .zip, the Linux .deb, AppImage and .tar.gz) also carry
+the components below. The full text of each licence is installed with the
+program, in its "licences" and "dictionaries" folders (inside "resources"), and
+next to the program as LICENSE.electron.txt and LICENSES.chromium.html.
+
+This file is written by scripts/notices.mjs when the program is built; edit
+scripts/third-party-head.txt, not this file.
+
+
+1. The program's runtime
+------------------------
+
+  Electron {electron}                              MIT
+  Chromium (inside Electron)                       BSD-3-Clause, with parts under
+                                                   other licences: LGPL-2.1 (FFmpeg,
+                                                   as a separate libffmpeg library),
+                                                   MPL/LGPL/GPL tri-licence (Hunspell),
+                                                   Apache-2.0, MIT, ISC, Zlib and more.
+                                                   Every one is listed, with its text,
+                                                   in LICENSES.chromium.html.
+  Node.js (inside Electron)                        MIT, with parts under other
+                                                   permissive licences (see
+                                                   LICENSES.chromium.html)
+
+2. The installers themselves
+----------------------------
+
+  NSIS (the Windows setup program and its
+  uninstaller, made by electron-builder)           Zlib, with parts under bzip2 and
+                                                   CPL-1.0 licences
+  AppImage runtime (start of the .AppImage)        MIT
+
+3. Typefaces (src/assets/fonts, OFL.txt)
+----------------------------------------
+
+  IM Fell types, by Igino Marini                   SIL Open Font License 1.1
+  Pirata One                                       SIL Open Font License 1.1
+  EB Garamond                                      SIL Open Font License 1.1
+  Courier Prime                                    SIL Open Font License 1.1
+  Atkinson Hyperlegible                            SIL Open Font License 1.1
+  UnifrakturCook                                   SIL Open Font License 1.1
+
+4. Pictures (src/assets/cuts, SOURCES.md)
+-----------------------------------------
+
+  Woodcuts, borders and ornaments of 1490-1530     Public domain (out of copyright)
+
+5. Spelling dictionaries (fetched from Electron's own releases when the program is built)
+-----------------------------------------------------------------------------------------
+
+  The Hunspell dictionaries that Chromium uses, for en-US, en-GB, en-AU, en-CA,
+  de-DE, es-ES, fr-FR, it-IT, nl-NL, pl-PL, pt-BR and sv-SE. They are data files
+  the spell checker reads, not code. Their licences, as published upstream, are
+  these; the full texts are in the "dictionaries/LICENSE" file:
+
+  English (en-US, en-GB, en-AU, en-CA)             MIT-style (SCOWL / hyspell)
+  French (fr-FR)                                   MPL-2.0
+  Dutch (nl-NL)                                    BSD-2-Clause or CC-BY-3.0
+  Spanish (es-ES)                                  GPL-3.0 or LGPL-3.0 or MPL-1.1
+  Polish (pl-PL)                                   GPL, LGPL, MPL, Apache-2.0 or
+                                                   CC-BY-SA (any one)
+  Portuguese (pt-BR)                               LGPL-3.0 or MPL-1.1
+  Swedish (sv-SE)                                  LGPL-3.0
+  German (de-DE)                                   GPL-2.0 or GPL-3.0
+  Italian (it-IT)                                  GPL-3.0
+
+6. JavaScript libraries built into the program
+----------------------------------------------
+
+  Bundled into dist/ by Vite. Where a library offers a choice (jszip: MIT or
+  GPL-3.0-or-later), Inkhorn takes it under the permissive one (MIT). Full texts
+  are in licences/libraries.txt.
