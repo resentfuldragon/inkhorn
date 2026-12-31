@@ -1,5 +1,13 @@
 # Changes
 
+## 0.3.1
+
+**Installing**
+- Ready-made installers for each release, with nothing else to install first: a setup program for Windows, a `.deb` for Debian, Ubuntu and Mint, an AppImage, and a `.tar.gz` that installs without sudo.
+- The Windows setup adds Inkhorn to the Start menu, offers a desktop shortcut, and can be removed from *Settings → Apps*.
+- The download links stay the same from one release to the next.
+- THIRD-PARTY-LICENSES.txt lists everything that comes in the installers, and its licence.
+
 ## 0.3.0
 
 **New**

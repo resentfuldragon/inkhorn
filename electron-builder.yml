@@ -8,7 +8,8 @@ extraResources:
   - { from: build/dictionaries, to: dictionaries }
   - { from: build/licences, to: licences }
 electronLanguages: [en-US, en-GB, de, es, fr, it, nl, pl, pt-BR, sv]
-artifactName: ${productName}-${version}-${os}-${arch}.${ext}
+# The file names carry no version, so https://github.com/resentfuldragon/inkhorn/releases/latest/download/<name> always gives the newest.
+artifactName: ${productName}-${os}-${arch}.${ext}
 npmRebuild: false
 publish: null
 linux:
@@ -19,11 +20,29 @@ linux:
   maintainer: Inkhorn <noreply@inkhorn.invalid>
   syncDesktopName: true
   desktop: { entry: { Keywords: "writing;novel;worldbuilding;maps;timeline;" } }
+  # For the .tar.gz: install.sh adds Inkhorn to the application menu without sudo.
+  extraFiles:
+    - { from: build/linux/install.sh, to: install.sh }
+    - { from: build/icons/512x512.png, to: inkhorn.png }
+  artifactName: Inkhorn-Linux-x86_64.${ext}
+appImage:
+  artifactName: Inkhorn-Linux-x86_64.AppImage
+deb:
+  artifactName: inkhorn-linux-amd64.deb
 win:
   target: [nsis, zip]
   icon: build/icon.ico
+  artifactName: Inkhorn-Windows-x64-portable.${ext}
+  # Code signing: when there is a certificate, see the "Signing" step in .github/workflows/build.yml.
 nsis:
   oneClick: false
   allowToChangeInstallationDirectory: true
-  createDesktopShortcut: true
-  artifactName: ${productName}-${version}-win-${arch}-setup.${ext}
+  # The desktop shortcut is a choice on the last page of the installer (build/installer.nsh); the Start menu one is always made.
+  createDesktopShortcut: false
+  createStartMenuShortcut: true
+  shortcutName: Inkhorn
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  uninstallDisplayName: Inkhorn
+  include: build/installer.nsh
+  artifactName: Inkhorn-Setup-Windows-x64.exe

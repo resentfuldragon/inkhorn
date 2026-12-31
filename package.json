@@ -1,7 +1,7 @@
 {
   "name": "inkhorn",
   "productName": "Inkhorn",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "A worldbuilding companion for writers and game makers, bound like an old book.",
   "license": "MIT",
   "main": "dist-electron/main.cjs",
